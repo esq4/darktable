@@ -1,0 +1,25 @@
+bash ../build.sh --prefix /opt/darktable-dev --build-type Release
+~/darktable/tools/get_git_version_string.sh
+( make install )
+checkinstall -D --install=no
+
+# собрать проект. потом:
+
+intltool-update -pot
+python3 ../pot-clean.py ./untitled.pot new.pot
+// intltool-update ru
+
+# And update it using the POT file, go to menu Translation -> Update from POT File...
+# and select new.pot file.
+# при отправке пр - darktable.pot
+
+msgattrib /home/a/darktable/po/ru.po --untranslated -o untranslated.ru.po
+msgattrib /home/a/darktable/po/ru.po --only-fuzzy -o only-fuzzy.ru.po
+
+# и отправить в дипсик
+
+
+
+https://github.com/darktable-org/darktable/wiki/Translations
+
+
