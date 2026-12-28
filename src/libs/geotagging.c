@@ -955,7 +955,7 @@ static void _choose_gpx_callback(GtkWidget *widget, dt_lib_module_t *self)
   GtkWidget *win = dt_ui_main_window(darktable.gui->ui);
   GtkWidget *filechooser = gtk_file_chooser_dialog_new(
             _("open GPX file"), GTK_WINDOW(win), GTK_FILE_CHOOSER_ACTION_OPEN,
-            _("preview"), GTK_RESPONSE_ACCEPT,
+            _("preview"), GTK_RESPONSE_NONE,
             _("_cancel"), GTK_RESPONSE_CANCEL,
             _("_open"), GTK_RESPONSE_OK, (char *)NULL);
 #ifdef GDK_WINDOWING_QUARTZ
@@ -980,12 +980,12 @@ static void _choose_gpx_callback(GtkWidget *widget, dt_lib_module_t *self)
     _setup_selected_images_list(self);
 
   int res = gtk_dialog_run(GTK_DIALOG(filechooser));
-  while(res == GTK_RESPONSE_ACCEPT)
+  while(res == GTK_RESPONSE_NONE)
   {
     _preview_gpx_file(filechooser, self);
     res = gtk_dialog_run(GTK_DIALOG(filechooser));
   }
-  if(res == GTK_RESPONSE_OK)
+  if((res == GTK_RESPONSE_OK)||(res == GTK_RESPONSE_ACCEPT))
   {
     dt_conf_set_folder_from_file_chooser("ui_last/gpx_last_directory", GTK_FILE_CHOOSER(filechooser));
 
