@@ -573,6 +573,19 @@ static inline GtkWidget *dt_ui_entry_new(gint width_chars)
   return entry;
 };
 
+static void _on_paste_clipboard(GtkEntry *entry, gpointer user_data) {
+    g_signal_stop_emission_by_name(entry, "paste-clipboard");
+}
+
+static inline GtkWidget *dt_ui_entry_no_past_new(gint width_chars)
+{
+  GtkWidget *entry = gtk_entry_new();
+  gtk_drag_dest_unset(entry);
+  gtk_entry_set_width_chars(GTK_ENTRY(entry), width_chars);
+  g_signal_connect(entry, "paste-clipboard", G_CALLBACK(_on_paste_clipboard), NULL);
+  return entry;
+};
+
 extern const struct dt_action_def_t dt_action_def_tabs_all_rgb;
 extern const struct dt_action_def_t dt_action_def_tabs_rgb;
 extern const struct dt_action_def_t dt_action_def_tabs_none;

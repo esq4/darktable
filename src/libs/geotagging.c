@@ -1280,7 +1280,11 @@ static void _display_offset(const GTimeSpan offset_int, const gboolean valid, dt
 
 static gboolean _datetime_button_pressed(GtkWidget *entry, GdkEventButton *event, dt_lib_module_t *self)
 {
-  if(event->button == 2) darktable.gui->scroll_input = TRUE;
+  if(event->button == 2)
+  {
+    darktable.gui->scroll_input = TRUE;
+    return TRUE;
+  }
   return FALSE;
 }
 
@@ -1547,7 +1551,7 @@ static GtkWidget *_gui_init_datetime(gchar *text,
     if(i >= 2 || type != 2)
     {
       // 1st field of dates (offset line is excluded by "if" above) is year, so 4 digits
-      dt->widget[i] = dt_ui_entry_new(i == 0 ? 4
+      dt->widget[i] = dt_ui_entry_no_past_new(i == 0 ? 4
       // 7th field (optional, may be hidden) is msec, so 3 digits
                                              : i == 6 ? 3
       // 2nd widget of offset line should accommodate offsets up to 9999 days, so 4 digits
